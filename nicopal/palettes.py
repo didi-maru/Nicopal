@@ -76,9 +76,8 @@ def pal_show(name, N=256):
     plt.title(base_name)
     plt.show()
 
-
 # --- Visualize all palettes
-def pal_gallery(N=256, ncols=3, n_discrete=10, reverse=False):
+def pal_all(N=256, ncols=3, n_discrete=10, reverse=False):
     palettes = pal_list()
     n     = len(palettes)
     nrows = int(np.ceil(n / ncols))
@@ -125,9 +124,6 @@ def pal_gallery(N=256, ncols=3, n_discrete=10, reverse=False):
                         hspace=0.20, wspace=0.10)
     plt.show()
 
-
-def pal_all():
-    pal_gallery()
 
 
 # --- Palette valid
