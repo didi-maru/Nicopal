@@ -7,13 +7,38 @@ name = "nicopal"
 version = "0.6.1"
 description = "Nicopal: colour palettes designed for everyone."
 readme = "README.md"
-authors = [{name = "Nicolas Tharaud", email="n.tharaud6@gmail.com"}]
-license = {file="LICENSE"}
-keywords = ["color", "palettes", "accessibility", "scientific", "color-deficiency"]
-dependencies = ["matplotlib","numpy"]
+authors = [{ name = "Nicolas Tharaud", email = "n.tharaud6@gmail.com" }]
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE.txt"]
+keywords = [
+    "color",
+    "palettes",
+    "accessibility",
+    "scientific",
+    "color-deficiency",
+]
+dependencies = ["matplotlib", "numpy"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3 :: Only",
+    "Intended Audience :: Science/Research",
+]
+
+[project.urls]
+Homepage = "https://github.com/nicolastharaud/Nicopal"
+Repository = "https://github.com/nicolastharaud/Nicopal"
+Issues = "https://github.com/nicolastharaud/Nicopal/issues"
+
+[tool.setuptools]
+packages = ["nicopal"]
 
 [tool.setuptools.package-data]
 nicopal = ["data/*"]
 
-[project.urls]
-Homepage = "https://github.com/nicolastharaud"
