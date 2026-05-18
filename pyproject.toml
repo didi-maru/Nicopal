@@ -36,9 +36,19 @@ Homepage = "https://github.com/nicolastharaud/Nicopal"
 Repository = "https://github.com/nicolastharaud/Nicopal"
 Issues = "https://github.com/nicolastharaud/Nicopal/issues"
 
+[dependency-groups]
+dev = ["pytest", "pytest-cov", "tox"]
+
 [tool.setuptools]
 packages = ["nicopal"]
 
 [tool.setuptools.package-data]
 nicopal = ["data/*"]
 
+[tool.tox]
+env_list = ["3.9", "3.10", "3.11", "3.12", "3.13", "3.14"]
+
+[tool.tox.env_run_base]
+description = "test"
+deps = ["pytest", "pytest-cov"]
+commands = [["pytest", "--cov", "nicopal", "--cov-report", "term-missing"]]
