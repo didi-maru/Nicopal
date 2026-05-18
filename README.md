@@ -117,6 +117,7 @@ Displays example visualizations using the chosen palette : continuous band, 1-D 
 
 `Boron` | `Carbon` | `Cesium` | `Chlorine` | `Cobalt` | `Iodine` | `Iridium` | `Iron` | `Lithium` | `Magnesium` | `Manganese` | `Mercury` | `Neon` | `Nickel` | `Nitrogen` | `Osmium` | `Oxygen` | `Radium` | `Rubidium` | `Selenium` | `Silicon` | `Silver` | `Sodium` | `Sulfur` | `Uranium` | `Vanadium` | `Zinc` |
 
+> [!TIP]
 > All names are case-insensitive. The `_r` suffix reverses any palette (e.g. `"Lithium_r"`).
 
 ---
