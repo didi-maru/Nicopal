@@ -18,16 +18,16 @@ from matplotlib.patches import FancyBboxPatch
 import importlib.resources as pkg_resources
 from matplotlib.colors import LinearSegmentedColormap
 
-# --- For reverse name
 def _parse_name(name):
+    """For reverse name"""
     stripped = name.strip()
     if stripped.lower().endswith("_r"):
         return stripped[:-2], True
     return stripped, False
 
 
-# --- For building colormap
 def _build_cmap(name, N=256, reverse=False):
+    """For building colormap"""
     base_name, auto_reverse = _parse_name(name)
     colors = load_hex(base_name)
     if reverse or auto_reverse:
@@ -36,8 +36,8 @@ def _build_cmap(name, N=256, reverse=False):
     return LinearSegmentedColormap.from_list(display_name, colors, N=N)
 
 
-# --- Palette as a list of HEX colors
 def pal_hex(name, N=None):
+    """Palette as a list of HEX colors"""
     base_name, reverse = _parse_name(name)
     colors = load_hex(base_name)
     if reverse:
@@ -48,13 +48,13 @@ def pal_hex(name, N=None):
     return colors
 
 
-# --- Palette as a matplotlib colormap
 def pal(name, N=256, reverse=False):
+    """Palette as a matplotlib colormap"""
     return _build_cmap(name, N=N, reverse=reverse)
 
 
-# --- List of Nicopal available
 def pal_list():
+    """List of Nicopal available"""
     files = pkg_resources.contents("nicopal.data")
     palettes = set()
     for f in files:
@@ -65,8 +65,8 @@ def pal_list():
     return sorted(list(palettes))
 
 
-# --- Visualize a palette
 def pal_show(name, N=256):
+    """Visualize a palette"""
     colmap = _build_cmap(name, N=N)
     base_name, _ = _parse_name(name)
     gradient = np.linspace(0, 1, N).reshape(1, -1)
@@ -76,8 +76,9 @@ def pal_show(name, N=256):
     plt.title(base_name)
     plt.show()
 
-# --- Visualize all palettes
+
 def pal_all(N=256, ncols=3, n_discrete=10, reverse=False):
+    """Visualize all palettes"""
     palettes = pal_list()
     n     = len(palettes)
     nrows = int(np.ceil(n / ncols))
@@ -125,22 +126,21 @@ def pal_all(N=256, ncols=3, n_discrete=10, reverse=False):
     plt.show()
 
 
-
-# --- Palette valid
 def pal_test():
+    """Palette valid"""
     for p in pal_list():
         assert len(pal_hex(p)) > 0, f"Palette {p} is empty"
     print("All palettes are valid!")
 
 
-# --- Return n discrete colors
 def pal_sample(name, n, reverse=False):
+    """Return n discrete colors"""
     colmap = _build_cmap(name, N=n, reverse=reverse)
     return [colmap(i / (n - 1)) for i in range(n)]
 
 
-# --- Show a demo of color map
 def _cmap_colors(cmap, N=256):
+    """Show a demo of color map"""
     return cmap(np.linspace(0, 1, N))
 
 
